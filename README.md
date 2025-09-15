@@ -1,0 +1,91 @@
+# Conversores de Archivos de Actividad Física
+
+Este proyecto contiene scripts para convertir archivos de actividad física entre **CSV** y **FIT**. Nace de la necesidad de modificar unos puntos específicos de potencia y no encontrar una herramienta que lo permita hacer. Es ideal para trabajar con datos de sensores o dispositivos de actividad física y transformarlos en formatos compatibles con plataformas de análisis.
+
+## Scripts Incluidos
+
+### 1. `fit_a_csv.py`
+Convierte un archivo **FIT** (Flexible and Interoperable Data Transfer) en uno o varios archivos **CSV**.
+
+#### Características:
+Extrae todos los mensajes y campos de un archivo FIT.
+Genera un archivo CSV por tipo de mensaje (`record`, `lap`, `event`, `session`, etc.).
+Opcionalmente, genera un único archivo CSV con todos los mensajes.
+
+#### Uso:
+```bash
+python fit_a_csv.py-i <ruta_al_fit> -o <directorio_de_salida>
+```
+### 2. `csv_a_fit.py`
+Convierte un archivo **CSV** en un archivo **FIT**.
+
+#### Características:
+- Soporta CSV con separadores `;` o `,`.
+- Mapeo flexible de columnas como `timestamp`, `position_lat`, `position_long`, `altitude`, `distance`, `speed`, `heart_rate`, `cadence`, `power`, y `temperature`.
+- Conversión automática de unidades:
+  - `timestamp`: milisegundos desde UNIX epoch.
+  - `position_lat`/`position_long`: de grados decimales a semicircles.
+  - `distance`: de kilómetros a metros (opcional).
+  - `speed`: de km/h a m/s (si es necesario).
+- Genera mensajes FIT como:
+  - `FileId` (actividad)
+  - `Event` (inicio y fin)
+  - `Records`
+  - `Lap`
+  - `Session`
+
+#### Uso:
+```bash
+python csv_a_fit.py -i <ruta_al_csv> -o <ruta_de_salida_fit>
+```
+
+#### Argumentos:
+*   `-i`, `--input`: Ruta al archivo CSV de entrada (obligatorio).
+*   `-o`, `--output`: Ruta al archivo FIT de salida (obligatorio).
+*   `--sport`: Deporte para la sesión FIT. Opciones: `cycling` (por defecto), `running`, `other`.
+*   `--distance-km`: Indica que la columna `distance` está en kilómetros (se convierte automáticamente a metros).
+
+##### Ejemplo:
+
+```bash
+python csv_a_fit.py-i entrada.csv -o salida.fit --sport cycling --distance-km
+```
+
+#### Argumentos:
+*   `-i`, `--input`: Ruta al archivo FIT de entrada (obligatorio).
+*   `-o`, `--outdir`: Directorio de salida para los archivos CSV (por defecto: `fit_csv_export`).
+*   `--one-file`: Genera un único archivo CSV con todos los mensajes (`all_messages.csv`).
+
+#### Ejemplo:
+```bash
+python fit_a_csv.py -i entrada.fit -o salida_csv --one-file
+```
+
+## Requisitos
+
+*   Python 3.7 o superior.
+*   Librerías necesarias:
+    *   `fitdecode` (para leer archivos FIT)
+    *   `fit_tool` (para generar archivos FIT)
+    *   `xml.etree.ElementTree` (incluida en la biblioteca estándar de Python)
+
+Instala las dependencias con:
+
+```bash
+pip install fitdecode
+pip install fit_tool
+```
+
+## Estructura del Proyecto
+```bash
+.
+├── [csv_a_fit.py] # Script para convertir CSV a FIT
+├── [fit_a_csv.py] # Script para convertir FIT a CSV
+├── entrada/       # Carpeta sugerida para archivos de entrada
+├── salida_csv/    # Carpeta sugerida para archivos CSV de salida
+├── salida_fit/    # Carpeta sugerida para archivos FIT de salida
+```
+
+## Licencia
+
+Este proyecto está bajo la licencia `MIT`

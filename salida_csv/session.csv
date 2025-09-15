@@ -1,0 +1,2 @@
+_message,_local_mesg_num,_timestamp,sport,sub_sport,start_time,timestamp,total_elapsed_time,total_timer_time,total_distance,total_calories,max_heart_rate,min_heart_rate,avg_heart_rate,avg_temperature,total_ascent,total_descent,max_cadence,avg_cadence,enhanced_max_speed,max_speed,enhanced_avg_speed,avg_speed,max_power,avg_power,total_work,normalized_power
+session,2,2025-09-13 11:11:12+00:00,cycling,road,2025-09-13 07:22:45+00:00,2025-09-13 11:11:12+00:00,13707.93,9714.95,54424.82,1482,165,77,129,27,1060,1061,95,66,15.525,15.525,5.603,5.603,723,141,1370000,186
