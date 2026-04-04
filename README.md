@@ -76,6 +76,23 @@ pip install fitdecode
 pip install fit_tool
 ```
 
+### Interfaz grafica (nuevo)
+
+Tambien puedes usar una interfaz web local para hacer todo el flujo sin comandos manuales:
+
+1. FIT -> CSV
+2. Edicion visual del CSV (por ejemplo `record.csv`)
+3. CSV -> FIT
+
+#### Instalacion y uso
+
+```bash
+pip install -r requirements.txt
+streamlit run interfaz_fit.py
+```
+
+Al ejecutar, Streamlit te mostrara una URL local en el navegador.
+
 ## Estructura del Proyecto
 ```bash
 .
@@ -170,6 +187,23 @@ Install dependencies with:
 pip install fitdecode
 pip install fit_tool
 ```
+
+### Graphical interface (new)
+
+You can also use a local web interface to run the full workflow without manual command editing:
+
+1. FIT -> CSV
+2. Visual CSV editing (for example `record.csv`)
+3. CSV -> FIT
+
+#### Install and run
+
+```bash
+pip install -r requirements.txt
+streamlit run interfaz_fit.py
+```
+
+When running, Streamlit shows a local URL in your browser.
 
 ## Project Structure
 ```bash
