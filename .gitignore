@@ -1,0 +1,11 @@
+.venv/
+entrada/
+salida_csv/
+salida_fit/
+*.fit
+*.csv
+pycache/
+*.pyc
+.DS_Store
+EOF
+settings.json
